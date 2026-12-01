@@ -192,6 +192,7 @@ The validator is imported directly by Node via type-stripping, which is why `sch
 
 ### Prerequisites
 - Node.js ≥ 22 (the validator relies on native TypeScript type-stripping)
+  - CI pins **Node 22** (`deploy.yml`, `pull-request.yml`, `rankone.yml`); match it locally when you can. If Homebrew's default `node` will not start (`dyld: Library not loaded … libsimdjson`, after a `brew upgrade` moves a dependency out from under it), the versioned keg still works: `PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build`. The deploy scripts call `npm` too, so export the same `PATH` before running them.
 - npm
 - A GitHub account with write access to the repository, for testing `/admin`
 

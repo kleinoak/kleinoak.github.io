@@ -2563,3 +2563,48 @@ not; the local copy was simply a month old. Two lessons, both cheap:
 
 All 82 commits were the sync bot and `matches.json` was untouched upstream, so
 the edit rebased cleanly — but that was luck, not method.
+
+---
+
+## 20261130 — Gianna Mauro joins the Freshman roster
+
+*"At the Freshman team roster, add 'Gianna Mauro'. I'll leave it to you to
+create and implement the UIUX for this."* Freshman goes from 15 to 16.
+
+### No new UI: the roster page already covers this
+
+Every team page already renders its roster from `content/teams.json`: the
+"2026 Roster" heading, a player count taken from the array length, and a
+two-column list sorted by first name in `src/data/teams.ts`. A new player is a
+content change. A one-off treatment for this name (a "new" badge, a separate
+"late additions" list) would single out one student on a page that lists every
+player the same way, and it would need removing once the novelty passed.
+So the UI is unchanged on purpose.
+
+The name was inserted in sorted position, between Emma Sailer and Haylee
+Vannatta, following the file's convention (stored order = rendered order, so
+`/admin` previews what visitors see). It renders **7th of 16**.
+
+### Verified
+
+- [x] Prerendered `out/teams/freshman/index.html` (the no-JavaScript path):
+      16 list items, "16 players", Gianna Mauro at position 7.
+- [x] `validate:content` → 13 files; `next build` → 17 static pages.
+
+### Not verified, and it cannot be
+
+As with the JV additions on 20260919, the name came from the user and no
+external source can confirm a roster. The program is the authority.
+
+### Environment snag, recorded so the next session skips it
+
+Homebrew's default `node` (25.9) failed to launch: `libsimdjson.33.dylib` was
+gone after simdjson moved to 5.1.1. The build ran on the `node@22` keg, which
+is also what CI uses. Homebrew was left alone. The fix
+(`brew reinstall node` or `brew upgrade node`) belongs to the user because it
+changes their machine. The workaround is in PROJECT-DOCUMENTATION → Development
+Setup.
+
+Also: the checkout was **122 commits behind** `origin/main` (all sync-bot) and
+`gh` was active on the wrong account again. Fetched and switched before any
+work, per the 20261018 note.
